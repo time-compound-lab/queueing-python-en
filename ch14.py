@@ -105,10 +105,10 @@ plans = (([0.04, 0.10, 0.06], "as it is"),
          ([0.02, 0.10, 0.06], "app 2x faster"),
          ([0.04, 0.05, 0.06], "database 2x faster"),
          ([0.04, 0.05, 0.03], "disk 2x faster too"))
-print("  30 users  100 users 200 users")
+print("   30 users   100 users   200 users")
 for d, name in plans:
     t = mva(d, think, 200)
-    cells = [f"{x:4.1f}/{r:4.1f}"
+    cells = [f"{x:.1f}/{r:.1f}"
              for x, r in (t[29], t[99], t[199])]
     print(name)
-    print(" ", " ".join(cells))
+    print(*(f"{cell:>11}" for cell in cells))

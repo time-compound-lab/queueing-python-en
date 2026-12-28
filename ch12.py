@@ -107,11 +107,10 @@ for load in (0.3, 0.5, 0.6, 0.7):
     total, count = average_day(load)
     flat = load / (1 - load)
     rs = [load * x for x in shape]
+    each = "     -"
     if max(rs) < 1:
         each = sum(r * r / (1 - r) for r in rs)
         each = f"{each / sum(rs):6.2f}"
-    else:
-        each = "     -"
     sim = sum(total) / sum(count)
     print(f"{load:.0%} {max(rs):5.0%} {flat:6.2f}"
           f" {each} {sim:7.2f}")
