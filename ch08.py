@@ -170,7 +170,8 @@ for minutes in (30, 3, 0.5):
         gn.append(fmean(no))
         ok.append(fmean(x <= 20 for x in yes))
     print(f"{minutes:4} min {fmean(ls):5.0%}"
-          f" {fmean(sv):5.0f}s {fmean(gn):4.0f}s"
+          f" {fmean(sv):5.0f}s"
+          f" {fmean(gn):4.0f}s"
           f" {fmean(ok):6.0%}")
 
 

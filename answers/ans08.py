@@ -17,7 +17,8 @@ c = 1
 while erlang_b(c, 30) > 0.05:
     c += 1
 print(f"{c} spaces;"
-      f" with 30, {erlang_b(30, 30):.1%} turned away")
+      f" with 30, {erlang_b(30, 30):.1%}"
+      f" turned away")
 
 
 for c in range(10, 16):

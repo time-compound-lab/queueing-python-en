@@ -20,4 +20,5 @@ for repair in (1.0, 0.5):
 
 for think in (5.0, 10.0):
     x, r = mva(demand, think, 100)[-1]
-    print(f"{think:4} s  {x:5.2f}/s  {r:.2f} s")
+    print(f"{think:4} s  {x:5.2f}/s"
+          f"  {r:.2f} s")

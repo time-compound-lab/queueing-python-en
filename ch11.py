@@ -181,8 +181,10 @@ def highest(wait, target=10.0):
     lo, hi = 0.01, 0.99
     for _ in range(12):
         mid = (lo + hi) / 2
-        lo, hi = (mid, hi) if wait(mid) <= target \
-            else (lo, mid)
+        if wait(mid) <= target:
+            lo = mid
+        else:
+            hi = mid
     return lo
 
 
