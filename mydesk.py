@@ -91,7 +91,13 @@ def load(path, open_min):
     days = {}
     # utf-8-sig also reads the invisible mark some spreadsheets put first
     with open(path, encoding="utf-8-sig", newline="") as f:
-        rows = csv.DictReader(f)
+        try:
+            lines = f.read().splitlines()
+        except UnicodeDecodeError:
+            sys.exit("This CSV isn't saved as UTF-8. Save it again, choosing CSV UTF-8")
+        rows = csv.DictReader(lines, skipinitialspace=True)
+        if rows.fieldnames:
+            rows.fieldnames = [n.strip().lower() for n in rows.fieldnames]
         lack = {"day", "arrive", "service"} - set(rows.fieldnames or [])
         if lack:
             sys.exit("The first line has no column named: " + ", ".join(sorted(lack)))
